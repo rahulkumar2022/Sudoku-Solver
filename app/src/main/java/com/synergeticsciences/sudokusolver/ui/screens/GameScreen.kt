@@ -107,7 +107,8 @@ fun GameScreen(
                 NumberPad(
                     onNumberClick = onNumberClick,
                     onClearClick = onClearClick,
-                    enabled = !gameState.isGameCompleted
+                    enabled = !gameState.isGameCompleted,
+                    completedNumbers = (1..9).filter { gameState.isNumberComplete(it) }.toSet()
                 )
             }
         }

@@ -22,6 +22,7 @@ fun NumberPad(
     onNumberClick: (Int) -> Unit,
     onClearClick: () -> Unit,
     enabled: Boolean = true,
+    completedNumbers: Set<Int> = emptySet(),
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -37,7 +38,7 @@ fun NumberPad(
                 NumberButton(
                     number = num,
                     onClick = { onNumberClick(num) },
-                    enabled = enabled
+                    enabled = enabled && !completedNumbers.contains(num)
                 )
             }
         }
@@ -51,7 +52,7 @@ fun NumberPad(
                 NumberButton(
                     number = num,
                     onClick = { onNumberClick(num) },
-                    enabled = enabled
+                    enabled = enabled && !completedNumbers.contains(num)
                 )
             }
             ClearButton(

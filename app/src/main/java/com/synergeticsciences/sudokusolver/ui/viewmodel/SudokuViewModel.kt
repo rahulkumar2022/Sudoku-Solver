@@ -66,7 +66,8 @@ class SudokuViewModel(
                         Difficulty.HARD -> 3
                         Difficulty.EXPERT -> 2
                     },
-                    notes = Array(9) { Array(9) { mutableSetOf() } }
+                    notes = Array(9) { Array(9) { mutableSetOf() } },
+                    numberCounts = countNumbers(currentBoard)
                 )
             }
             
@@ -107,7 +108,8 @@ class SudokuViewModel(
                 currentMoveIndex = moveHistory.size - 1,
                 isGameStarted = true,
                 isGameCompleted = game.isCompleted,
-                savedGameId = game.id
+                savedGameId = game.id,
+                numberCounts = countNumbers(currentBoard)
             )
         }
         
@@ -170,7 +172,8 @@ class SudokuViewModel(
             _gameState.update { 
                 it.copy(
                     currentBoard = newBoard,
-                    notes = newNotes
+                    notes = newNotes,
+                    numberCounts = countNumbers(newBoard)
                 )
             }
             
@@ -206,7 +209,8 @@ class SudokuViewModel(
         _gameState.update { 
             it.copy(
                 currentBoard = newBoard,
-                notes = newNotes
+                notes = newNotes,
+                numberCounts = countNumbers(newBoard)
             )
         }
         
@@ -239,7 +243,8 @@ class SudokuViewModel(
                     it.copy(
                         currentBoard = newBoard,
                         notes = newNotes,
-                        hintsRemaining = it.hintsRemaining - 1
+                        hintsRemaining = it.hintsRemaining - 1,
+                        numberCounts = countNumbers(newBoard)
                     )
                 }
                 
@@ -266,7 +271,8 @@ class SudokuViewModel(
             it.copy(
                 currentBoard = newBoard,
                 notes = newNotes,
-                currentMoveIndex = it.currentMoveIndex - 1
+                currentMoveIndex = it.currentMoveIndex - 1,
+                numberCounts = countNumbers(newBoard)
             )
         }
         
@@ -288,7 +294,8 @@ class SudokuViewModel(
             it.copy(
                 currentBoard = newBoard,
                 notes = newNotes,
-                currentMoveIndex = it.currentMoveIndex + 1
+                currentMoveIndex = it.currentMoveIndex + 1,
+                numberCounts = countNumbers(newBoard)
             )
         }
         
@@ -344,7 +351,8 @@ class SudokuViewModel(
                     Difficulty.MEDIUM -> 4
                     Difficulty.HARD -> 3
                     Difficulty.EXPERT -> 2
-                }
+                },
+                numberCounts = countNumbers(newBoard)
             )
         }
         
@@ -488,6 +496,29 @@ class SudokuViewModel(
                 )
             }
         }
+    }
+    
+    // ========== Helper Functions ==========
+    
+    /**
+     * Counts how many of each number (1-9) are currently on the board
+     */
+    private fun countNumbers(board: Array<IntArray>): Map<Int, Int> {
+        val counts = mutableMapOf<Int, Int>()
+        for (num in 1..9) {
+            counts[num] = 0
+        }
+        
+        for (row in 0..8) {
+            for (col in 0..8) {
+                val num = board[row][col]
+                if (num in 1..9) {
+                    counts[num] = counts[num]!! + 1
+                }
+            }
+        }
+        
+        return counts
     }
     
     override fun onCleared() {

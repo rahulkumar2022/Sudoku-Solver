@@ -24,7 +24,8 @@ data class GameState(
     val currentMoveIndex: Int = -1,
     val savedGameId: Long? = null,
     val isLoading: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val numberCounts: Map<Int, Int> = emptyMap() // Count of each number (1-9) on the board
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -71,11 +72,13 @@ data class GameState(
         result = 31 * result + (savedGameId?.hashCode() ?: 0)
         result = 31 * result + isLoading.hashCode()
         result = 31 * result + (errorMessage?.hashCode() ?: 0)
+        result = 31 * result + numberCounts.hashCode()
         return result
     }
     
     fun canUndo(): Boolean = currentMoveIndex >= 0
     fun canRedo(): Boolean = currentMoveIndex < moveHistory.size - 1
+    fun isNumberComplete(number: Int): Boolean = numberCounts[number] == 9
 }
 
 /**
